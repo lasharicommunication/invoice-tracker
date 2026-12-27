@@ -403,13 +403,26 @@ const VAULT = { salt: 'a3bf01aee81d994a4942c63b67c26414', iv: '198aaf9ed8424d286
     return JSON.parse(new TextDecoder().decode(plain));
   }
   const unlock = () => { $('#gate').hidden = true; $('#app').hidden = false; };
-  $('#gateForm').addEventListener('submit', async e => {
-    e.preventDefault();
+  async function tryUnlock(silent) {
     let data = null;
     try { data = await openVault($('#gatePass').value); } catch (err) { data = null; }
-    if (!data) { $('#gateErr').hidden = false; return; }
+    if (!data) {
+      if (!silent) $('#gateErr').hidden = false;
+      return false;
+    }
     if (!localStorage.getItem(KEY)) { items = data; save(); render(); }
     unlock();
+    return true;
+  }
+  $('#gateForm').addEventListener('submit', e => { e.preventDefault(); tryUnlock(false); });
+  // Unlock automatically once a full-length password has been typed (no button press needed).
+  let gateTimer = null;
+  $('#gatePass').addEventListener('input', () => {
+    $('#gateErr').hidden = true;
+    clearTimeout(gateTimer);
+    gateTimer = setTimeout(() => {
+      if ($('#gatePass').value.length >= 6) tryUnlock(true);
+    }, 500);
   });
 
   // ---------- backup ----------
