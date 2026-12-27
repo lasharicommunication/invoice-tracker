@@ -93,7 +93,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <div class="stat count"><div class="k">Clear / Pending</div><div class="v" id="sStatus">-</div></div>
     <div class="stat"><div class="k">Total Profit</div><div class="v" id="sProfit">-</div></div>
     <div class="stat wide hl"><div class="k">Profit left after expenses and investments and udhaar receiving</div><div class="v" id="sLeft">-</div></div>
-    <div class="stat hl"><div class="k">Total with profit</div><div class="v" id="sTotal">-</div></div>
   </section>
 
   <section class="card no-print">
@@ -215,7 +214,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     $('#sUsed').textContent = fmt(t.used);
     $('#sReceiving').textContent = fmt(t.receiving);
     $('#sLeft').textContent = fmt(t.left);
-    $('#sTotal').textContent = fmt(t.total);
     $('#cTrash').textContent = t.trash;
     $('#cExp').textContent = t.expenses;
     $('#cRec').textContent = items.filter(i => !i.trashed && i.kind === 'receiving').length;
@@ -385,7 +383,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       `Total used (expenses): ${fmt(t.used)}`,
       `Udhaar receiving: ${fmt(t.receiving)}`,
       `Profit left after expenses and investments and udhaar receiving: ${fmt(t.left)}`,
-      `Total with profit: ${fmt(t.total)}`,
     ].join('\n');
     const btn = $('#copyBtn');
     try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copied!'; }
