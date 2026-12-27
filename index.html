@@ -92,7 +92,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <div class="stat count"><div class="k">Clear / Pending</div><div class="v" id="sStatus">-</div></div>
     <div class="stat"><div class="k">Total used (expenses)</div><div class="v" id="sUsed">-</div></div>
     <div class="stat"><div class="k">Udhaar receiving</div><div class="v" id="sReceiving">-</div></div>
-    <div class="stat wide hl"><div class="k">Profit left after expenses and investments</div><div class="v" id="sLeft">-</div></div>
+    <div class="stat wide hl"><div class="k">Profit left after expenses and investments and udhaar receiving</div><div class="v" id="sLeft">-</div></div>
     <div class="stat hl"><div class="k">Total with profit</div><div class="v" id="sTotal">-</div></div>
   </section>
 
@@ -194,7 +194,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       received: sum(clear, 'amount') + sum(clear, 'profit'),
       remaining,
       receiving: sum(rec, 'amount'),
-      left: profit - used - pendAmt,
+      left: profit - used - pendAmt - sum(rec, 'amount'),
       total: invest + profit,
       count: inv.length,
       clear: clear.length,
@@ -384,7 +384,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       `Clear / Pending: ${t.clear} / ${t.pending}`,
       `Total used (expenses): ${fmt(t.used)}`,
       `Udhaar receiving: ${fmt(t.receiving)}`,
-      `Profit left after expenses and investments: ${fmt(t.left)}`,
+      `Profit left after expenses and investments and udhaar receiving: ${fmt(t.left)}`,
       `Total with profit: ${fmt(t.total)}`,
     ].join('\n');
     const btn = $('#copyBtn');
