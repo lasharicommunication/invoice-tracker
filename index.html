@@ -90,7 +90,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <div class="stat"><div class="k">Total used (expenses)</div><div class="v" id="sUsed">-</div></div>
     <div class="stat wide hl"><div class="k">Profit left after expenses and investments</div><div class="v" id="sLeft">-</div></div>
     <div class="stat hl"><div class="k">Total with profit</div><div class="v" id="sTotal">-</div></div>
-    <div class="stat"><div class="k">Only profit</div><div class="v" id="sProfitOnly">-</div></div>
+    <div class="stat"><div class="k">Profit after expenses</div><div class="v" id="sProfitOnly">-</div></div>
+    <div class="stat"><div class="k">Profit after investments</div><div class="v" id="sAfterInv">-</div></div>
   </section>
 
   <section class="card no-print">
@@ -226,6 +227,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       converted: sum(clear, 'profit'),
       used,
       left: profit - used - sum(pend, 'amount'),
+      pendAmt: sum(pend, 'amount'),
       total: invest + profit,
       trash: items.filter(i => i.trashed).length,
       expenses: exp.length
@@ -243,7 +245,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     $('#sUsed').textContent = fmt(t.used);
     $('#sLeft').textContent = fmt(t.left);
     $('#sTotal').textContent = fmt(t.total);
-    $('#sProfitOnly').textContent = fmt(t.profit);
+    $('#sProfitOnly').textContent = fmt(t.profit - t.used);
+    $('#sAfterInv').textContent = fmt(t.profit - t.pendAmt);
     $('#cTrash').textContent = t.trash;
     $('#cExp').textContent = t.expenses;
   }
