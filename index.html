@@ -8,7 +8,6 @@
 :root{--bg:#f5f4f0;--surface:#ffffff;--ink:#1c2230;--muted:#6a7180;--line:#e3e1da;--accent:#1f5f5b;--clear:#2c7a4b;--pending:#a86a12;--danger:#b42318;--track:#e9e7e0;color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181f;--surface:#1d222c;--ink:#e9ebf0;--muted:#9aa2b1;--line:#2c323e;--accent:#6fc2b9;--clear:#7fd39b;--pending:#e8b35a;--danger:#ff8a80;--track:#2a3040;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#15181f;--surface:#1d222c;--ink:#e9ebf0;--muted:#9aa2b1;--line:#2c323e;--accent:#6fc2b9;--clear:#7fd39b;--pending:#e8b35a;--danger:#ff8a80;--track:#2a3040;color-scheme:dark}
-
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 16px 40px}
 h1{font-family:"Space Grotesk",Inter,sans-serif;font-size:24px;margin:0;font-weight:600}
@@ -17,7 +16,6 @@ main>*{min-width:0}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .muted{font-size:12px;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
-
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
 .stat .k{font-size:12px;color:var(--muted)}
@@ -26,7 +24,6 @@ main>*{min-width:0}
 .stat.hl{border-color:var(--accent)}
 .stat.hl .v{color:var(--accent)}
 .stat.count .v{font-size:22px}
-
 label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0}
 input,select,button{font:inherit}
 input,select{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -34,19 +31,18 @@ input:disabled{opacity:.7}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .form{display:grid;gap:12px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-
 .btn{padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.sm{padding:6px 10px;font-size:13px}
 .btn.danger{color:var(--danger)}
 .btn.ghost{background:none}
 .row-btns{display:flex;gap:6px;flex-wrap:wrap}
-.switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.switch .btn{padding:11px 8px;font-size:14px}
 .switch button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .filter{display:flex;gap:6px;flex-wrap:wrap}
 .filter button{border-radius:999px;padding:6px 12px;font-size:13px}
 .filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-
 .list{display:grid;gap:10px}
 .item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
 .item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -61,7 +57,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .grid3 .v{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
 .empty{text-align:center;color:var(--muted);padding:24px}
 [hidden]{display:none!important}
-
 @media print{
   body{background:#fff;color:#000;padding:0}
   .no-print{display:none!important}
@@ -96,15 +91,16 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     <div class="stat count"><div class="k">Number of investments</div><div class="v" id="sCount">-</div></div>
     <div class="stat count"><div class="k">Clear / Pending</div><div class="v" id="sStatus">-</div></div>
     <div class="stat"><div class="k">Total used (expenses)</div><div class="v" id="sUsed">-</div></div>
+    <div class="stat"><div class="k">Udhaar receiving</div><div class="v" id="sReceiving">-</div></div>
     <div class="stat wide hl"><div class="k">Profit left after expenses and investments</div><div class="v" id="sLeft">-</div></div>
     <div class="stat hl"><div class="k">Total with profit</div><div class="v" id="sTotal">-</div></div>
-    <div class="stat"><div class="k">Profit after investments</div><div class="v" id="sAfterInv">-</div></div>
   </section>
 
   <section class="card no-print">
     <div class="switch" role="group" aria-label="What to add">
       <button type="button" class="btn" data-mode="investment" aria-pressed="true">Add investment</button>
       <button type="button" class="btn" data-mode="expense" aria-pressed="false">Add expense</button>
+      <button type="button" class="btn" data-mode="receiving" aria-pressed="false">Add udhaar receiving</button>
     </div>
     <form id="form" class="form" autocomplete="off">
       <label>Name<input id="name" placeholder="Project or item"></label>
@@ -119,7 +115,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
             <option value="clear">Clear</option>
           </select>
         </label>
-        <label>Date and time<input id="when" disabled></label>
+        <label>Date and time<input id="when" type="datetime-local"></label>
       </div>
       <div class="row-btns">
         <button type="submit" class="btn primary" id="submitBtn">Add investment</button>
@@ -135,12 +131,14 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <button type="button" class="btn sm" data-f="pending" aria-pressed="false">Pending</button>
       <button type="button" class="btn sm" data-f="trash" aria-pressed="false">Trash (<span id="cTrash">0</span>)</button>
       <button type="button" class="btn sm" data-f="expenses" aria-pressed="false">Expenses (<span id="cExp">0</span>)</button>
+      <button type="button" class="btn sm" data-f="receiving" aria-pressed="false">Udhaar receiving (<span id="cRec">0</span>)</button>
       <button type="button" class="btn sm" id="copyBtn">Copy totals</button>
       <button type="button" class="btn sm" id="pdfBtn">Download PDF</button>
     </div>
   </section>
 
   <section class="list" id="list" aria-label="Records"></section>
+
   <section class="card no-print">
     <h2 style="font-size:16px;margin:0 0 10px">Backup</h2>
     <div class="row-btns">
@@ -156,11 +154,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
   const KEY = 'invoiceTracker.v2';
   const THEME = 'invoiceTracker.theme';
 
-  // Starting records: [name, date-time (Karachi time), amount, profit, status]
-  const SEED = [];
-
-  // Starting expenses: [name, date (Karachi), amount]
-  const EXP_SEED = [];
 
   const $ = s => document.querySelector(s);
   const root = document.documentElement;
@@ -168,59 +161,44 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
   const fmt = n => 'PKR ' + Math.round(n || 0).toLocaleString('en-US');
   const fmtDate = t => new Date(t).toLocaleString('en-GB', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
   const fmtDay = t => new Date(t).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+  const toLocalInput = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-  // ---------- storage ----------
   let items = [];
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw === null) {
-      items = SEED.map(([name, when, amount, profit, status]) => ({
-        id: uid(), kind: 'investment', name, amount, profit, status,
-        trashed: false, created: Date.parse(when + ':00+05:00')
-      })).concat(EXP_SEED.map(([name, day, amount]) => ({
-        id: uid(), kind: 'expense', name, amount, profit: 0, status: null,
-        trashed: false, created: Date.parse(day + 'T12:00:00+05:00')
-      })));
-    } else {
-      items = JSON.parse(raw) || [];
-    }
-  } catch (e) { items = []; }
+  try { items = JSON.parse(localStorage.getItem(KEY) || 'null') || []; } catch (e) { items = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} };
 
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
-  }
-
-  // ---------- state ----------
-  let mode = 'investment';   // 'investment' | 'expense'
-  let filter = 'all';        // all | clear | pending | trash | expenses
+  let mode = 'investment';
+  let filter = 'all';
   let editId = null;
 
-  // ---------- totals ----------
+  const sum = (arr, f) => arr.reduce((s, i) => s + (Number(i[f]) || 0), 0);
+
   function totals() {
     const live = items.filter(i => !i.trashed);
     const inv = live.filter(i => i.kind === 'investment');
+    const rec = live.filter(i => i.kind === 'receiving');
     const exp = live.filter(i => i.kind === 'expense');
     const clear = inv.filter(i => i.status === 'clear');
     const pend = inv.filter(i => i.status === 'pending');
-    const sum = (arr, f) => arr.reduce((s, i) => s + (Number(i[f]) || 0), 0);
+    const recPend = rec.filter(i => i.status !== 'clear');
+    const recClear = rec.filter(i => i.status === 'clear');
 
     const invest = sum(inv, 'amount');
     const profit = sum(inv, 'profit');
     const used = sum(exp, 'amount');
+    const pendAmt = sum(pend, 'amount');
+    const remaining = pendAmt + sum(pend, 'profit');
     return {
-      invest,
-      profit,
+      invest, profit, used, pendAmt,
       received: sum(clear, 'amount') + sum(clear, 'profit'),
-      remaining: sum(pend, 'amount') + sum(pend, 'profit'),
+      remaining,
+      receiving: sum(rec, 'amount'),
+      left: profit - used - pendAmt,
+      total: invest + profit,
       count: inv.length,
       clear: clear.length,
       pending: pend.length,
-      converted: sum(clear, 'profit'),
-      used,
-      left: profit - used - sum(pend, 'amount'),
-      pendAmt: sum(pend, 'amount'),
-      total: invest + profit,
       trash: items.filter(i => i.trashed).length,
       expenses: exp.length
     };
@@ -235,35 +213,38 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     $('#sCount').textContent = t.count;
     $('#sStatus').textContent = `${t.clear} / ${t.pending}`;
     $('#sUsed').textContent = fmt(t.used);
+    $('#sReceiving').textContent = fmt(t.receiving);
     $('#sLeft').textContent = fmt(t.left);
     $('#sTotal').textContent = fmt(t.total);
-    $('#sAfterInv').textContent = fmt(t.profit - t.pendAmt);
     $('#cTrash').textContent = t.trash;
     $('#cExp').textContent = t.expenses;
+    $('#cRec').textContent = items.filter(i => !i.trashed && i.kind === 'receiving').length;
   }
 
-  // ---------- list ----------
   function visible() {
     const live = items.filter(i => !i.trashed);
-    const inv = live.filter(i => i.kind === 'investment');
+    const nonExp = live.filter(i => i.kind === 'investment');
     let list;
     switch (filter) {
-      case 'clear':    list = inv.filter(i => i.status === 'clear'); break;
-      case 'pending':  list = inv.filter(i => i.status === 'pending'); break;
+      case 'clear':    list = nonExp.filter(i => i.status === 'clear'); break;
+      case 'pending':  list = nonExp.filter(i => i.status !== 'clear'); break;
       case 'expenses': list = live.filter(i => i.kind === 'expense'); break;
+      case 'receiving': list = live.filter(i => i.kind === 'receiving'); break;
       case 'trash':    list = items.filter(i => i.trashed); break;
-      default:         list = inv;
+      default:         list = nonExp;
     }
     return list.sort((a, b) => b.created - a.created);
   }
+
+  const KIND_LABEL = { investment: 'Investment', receiving: 'Udhaar receiving', expense: 'Expense' };
 
   function card(it) {
     const isExp = it.kind === 'expense';
     const pill = it.trashed ? '<span class="pill">Trash</span>'
       : isExp ? '<span class="pill expense">Expense</span>'
-      : `<span class="pill ${it.status}">${it.status === 'clear' ? 'Clear' : 'Pending'}</span>`;
+      : `<span class="pill ${it.status === 'clear' ? 'clear' : 'pending'}">${it.status === 'clear' ? 'Clear' : 'Pending'}</span>`;
 
-    const grid = isExp
+    const grid = it.kind !== 'investment'
       ? `<div class="grid3"><div><div class="k">Amount</div><div class="v">${fmt(it.amount)}</div></div></div>`
       : `<div class="grid3">
            <div><div class="k">Amount</div><div class="v">${fmt(it.amount)}</div></div>
@@ -287,7 +268,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <div class="top">
         <div>
           <div class="name">${esc(it.name)}</div>
-          <div class="meta">${isExp ? fmtDay(it.created) : fmtDate(it.created)}</div>
+          <div class="meta">${KIND_LABEL[it.kind] || 'Investment'} · ${isExp ? fmtDay(it.created) : fmtDate(it.created)}</div>
         </div>
         ${pill}
       </div>
@@ -298,43 +279,34 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 
   function renderList() {
     const list = visible();
-    $('#list').innerHTML = list.length
-      ? list.map(card).join('')
-      : '<div class="card empty">Nothing here yet.</div>';
-    document.querySelectorAll('[data-f]').forEach(b =>
-      b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
+    $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="card empty">Nothing here yet.</div>';
+    document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
   }
 
-  function render() {
-    renderStats();
-    renderList();
-  }
+  function render() { renderStats(); renderList(); }
 
   // ---------- form ----------
   function applyMode(m) {
     mode = m;
-    document.querySelectorAll('[data-mode]').forEach(b =>
-      b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     const inv = m === 'investment';
     $('#profitWrap').hidden = !inv;
-    $('#statusWrap').hidden = !inv;
     $('#profit').disabled = !inv;
-    $('#status').disabled = !inv;
-    $('#name').placeholder = inv ? 'Project or item' : 'What was the expense for?';
+    $('#statusWrap').hidden = m === 'expense';
+    $('#status').disabled = m === 'expense';
+    $('#name').placeholder = m === 'expense' ? 'What was the expense for?'
+      : m === 'receiving' ? 'Who will pay you?' : 'Project or item';
   }
 
   function resetForm() {
     editId = null;
     $('#form').reset();
-    $('#when').value = fmtDate(Date.now());
-    $('#submitBtn').textContent = mode === 'investment' ? 'Add investment' : 'Add expense';
+    $('#when').value = toLocalInput(Date.now());
+    $('#submitBtn').textContent = mode === 'investment' ? 'Add investment' : mode === 'expense' ? 'Add expense' : 'Add udhaar receiving';
     $('#cancelBtn').hidden = true;
   }
 
-  function setMode(m) {
-    applyMode(m);
-    resetForm();
-  }
+  function setMode(m) { applyMode(m); resetForm(); }
 
   function startEdit(it) {
     applyMode(it.kind);
@@ -343,16 +315,14 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     $('#amount').value = it.amount;
     $('#profit').value = it.profit || '';
     $('#status').value = it.status || 'pending';
-    $('#when').value = fmtDate(it.created);
+    $('#when').value = toLocalInput(it.created);
     $('#submitBtn').textContent = 'Save changes';
     $('#cancelBtn').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
     $('#name').focus();
   }
 
-  document.querySelectorAll('[data-mode]').forEach(b =>
-    b.addEventListener('click', () => setMode(b.dataset.mode)));
-
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   $('#cancelBtn').addEventListener('click', resetForm);
 
   $('#form').addEventListener('submit', e => {
@@ -360,17 +330,20 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     const amount = parseFloat($('#amount').value);
     if (!(amount >= 0)) return;
     const inv = mode === 'investment';
+    const defaults = { investment: 'Investment', expense: 'Expense', receiving: 'Receiving' };
     const data = {
-      name: $('#name').value.trim() || (inv ? 'Investment' : 'Expense'),
+      name: $('#name').value.trim() || defaults[mode],
       amount,
       profit: inv ? Math.max(0, parseFloat($('#profit').value) || 0) : 0,
-      status: inv ? $('#status').value : null
+      status: mode === 'expense' ? null : $('#status').value
     };
+    const whenVal = $('#when').value;
+    const created = whenVal ? new Date(whenVal).getTime() : Date.now();
     if (editId) {
       const it = items.find(i => i.id === editId);
-      if (it) Object.assign(it, data);
+      if (it) Object.assign(it, data, { created });
     } else {
-      items.push({ id: uid(), kind: mode, ...data, trashed: false, created: Date.now() });
+      items.push({ id: uid(), kind: mode, ...data, trashed: false, created });
     }
     save();
     resetForm();
@@ -397,82 +370,52 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     render();
   });
 
-  // ---------- filters ----------
-  document.querySelectorAll('[data-f]').forEach(b =>
-    b.addEventListener('click', () => { filter = b.dataset.f; renderList(); }));
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; renderList(); }));
 
   // ---------- copy / pdf ----------
   $('#copyBtn').addEventListener('click', async () => {
     const t = totals();
     const txt = [
       `Investment amount: ${fmt(t.invest)}`,
-      `Profit: ${fmt(t.profit)}`,
+      `Total Profit: ${fmt(t.profit)}`,
       `Total received: ${fmt(t.received)}`,
-      `Remaining: ${fmt(t.remaining)}`,
+      `Remaining receiving payment: ${fmt(t.remaining)}`,
       `Number of investments: ${t.count}`,
       `Clear / Pending: ${t.clear} / ${t.pending}`,
       `Total used (expenses): ${fmt(t.used)}`,
-      `Profit left after expenses: ${fmt(t.left)}`,
-      `Total with profit: ${fmt(t.total)}`
+      `Udhaar receiving: ${fmt(t.receiving)}`,
+      `Profit left after expenses and investments: ${fmt(t.left)}`,
+      `Total with profit: ${fmt(t.total)}`,
     ].join('\n');
     const btn = $('#copyBtn');
-    try {
-      await navigator.clipboard.writeText(txt);
-      btn.textContent = 'Copied!';
-    } catch (e) {
-      prompt('Copy these totals:', txt);
-    }
+    try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copied!'; }
+    catch (e) { prompt('Copy these totals:', txt); }
     setTimeout(() => { btn.textContent = 'Copy totals'; }, 1500);
   });
 
-  // Opens the browser print dialog: choose "Save as PDF" as the destination.
   $('#pdfBtn').addEventListener('click', () => window.print());
 
-  // ---------- theme ----------
-  const isDark = () => getComputedStyle(root).colorScheme.trim() === 'dark';
-  const syncThemeBtn = () => { $('#themeBtn').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
-  try {
-    const saved = localStorage.getItem(THEME);
-    if (saved) root.dataset.theme = saved;
-  } catch (e) {}
-  $('#themeBtn').addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem(THEME, next); } catch (e) {}
-    syncThemeBtn();
-  });
-  syncThemeBtn();
-
-  // ---------- clock ----------
-  const tick = () => {
-    $('#today').textContent = 'Now: ' + new Date().toLocaleString('en-GB',
-      {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
-  };
-  tick();
-  setInterval(tick, 30000);
-
-  // ---------- password gate (PBKDF2 hash, no plain-text password) ----------
-  const GATE = { salt: '2d60578164e6e2c78ca4be2380ce13c9', hash: '848cecb1697820f43abc3a5b2012d63c2304f206cf30fb1363eb51e35b6a81be', iter: 310000 };
+  // ---------- password gate: data is stored encrypted (AES-GCM, key from password via PBKDF2) ----------
+const VAULT = { salt: 'a3bf01aee81d994a4942c63b67c26414', iv: '198aaf9ed8424d286c96734b', iter: 310000, data: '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' };
   const hexToBytes = h => Uint8Array.from(h.match(/../g).map(x => parseInt(x, 16)));
-  const bytesToHex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
-  async function checkPass(p) {
-    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveBits']);
-    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: hexToBytes(GATE.salt), iterations: GATE.iter, hash: 'SHA-256' }, key, 256);
-    return bytesToHex(new Uint8Array(bits)) === GATE.hash;
+  const b64ToBytes = b => Uint8Array.from(atob(b), ch => ch.charCodeAt(0));
+  async function openVault(pass) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: hexToBytes(VAULT.salt), iterations: VAULT.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: hexToBytes(VAULT.iv) }, key, b64ToBytes(VAULT.data));
+    return JSON.parse(new TextDecoder().decode(plain));
   }
   const unlock = () => { $('#gate').hidden = true; $('#app').hidden = false; };
-  try { if (sessionStorage.getItem('gateOk') === '1') unlock(); } catch (e) {}
   $('#gateForm').addEventListener('submit', async e => {
     e.preventDefault();
-    if (await checkPass($('#gatePass').value)) {
-      try { sessionStorage.setItem('gateOk', '1'); } catch (err) {}
-      unlock();
-    } else {
-      $('#gateErr').hidden = false;
-    }
+    let data = null;
+    try { data = await openVault($('#gatePass').value); } catch (err) { data = null; }
+    if (!data) { $('#gateErr').hidden = false; return; }
+    if (!localStorage.getItem(KEY)) { items = data; save(); render(); }
+    unlock();
   });
 
-  // ---------- backup (data stays in this browser; not stored in the repo) ----------
+  // ---------- backup ----------
   $('#exportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -495,6 +438,25 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     }
     e.target.value = '';
   });
+
+  // ---------- theme ----------
+  const isDark = () => getComputedStyle(root).colorScheme.trim() === 'dark';
+  const syncThemeBtn = () => { $('#themeBtn').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  try { const saved = localStorage.getItem(THEME); if (saved) root.dataset.theme = saved; } catch (e) {}
+  $('#themeBtn').addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem(THEME, next); } catch (e) {}
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  // ---------- clock ----------
+  const tick = () => {
+    $('#today').textContent = 'Now: ' + new Date().toLocaleString('en-GB', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+  };
+  tick();
+  setInterval(tick, 30000);
 
   // ---------- init ----------
   applyMode('investment');
