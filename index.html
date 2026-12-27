@@ -141,6 +141,14 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
   </section>
 
   <section class="list" id="list" aria-label="Records"></section>
+  <section class="card no-print">
+    <h2 style="font-size:16px;margin:0 0 10px">Backup</h2>
+    <div class="row-btns">
+      <label class="btn sm" style="cursor:pointer">Import file<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+      <button type="button" class="btn sm" id="exportBtn">Export file</button>
+    </div>
+    <p class="muted" id="importMsg"></p>
+  </section>
 </main>
 
 <script>
@@ -462,6 +470,30 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     } else {
       $('#gateErr').hidden = false;
     }
+  });
+
+  // ---------- backup (data stays in this browser; not stored in the repo) ----------
+  $('#exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'invoice-tracker-backup.json';
+    a.click();
+  });
+  $('#importFile').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (!Array.isArray(data)) throw new Error('not an array');
+      items = data;
+      save();
+      render();
+      $('#importMsg').textContent = data.length + ' records import ho gaye.';
+    } catch (err) {
+      $('#importMsg').textContent = 'File theek nahi hai.';
+    }
+    e.target.value = '';
   });
 
   // ---------- init ----------
