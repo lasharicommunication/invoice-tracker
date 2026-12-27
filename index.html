@@ -141,33 +141,10 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
   const THEME = 'invoiceTracker.theme';
 
   // Starting records: [name, date-time (Karachi time), amount, profit, status]
-  const SEED = [
-    ['15 inv', '2026-12-27T12:51', 150000, 0, 'pending'],
-    ['14 inv', '2026-12-24T16:10', 400000, 0, 'clear'],
-    ['13 inv', '2026-12-24T16:09', 21000, 12000, 'clear'],
-    ['12 inv', '2026-12-24T16:09', 26000, 10000, 'clear'],
-    ['11 inv', '2026-12-24T16:08', 150000, 35000, 'clear'],
-    ['10 inv', '2026-12-24T16:08', 60000, 12500, 'clear'],
-    ['9 inv car nbox', '2026-12-24T16:06', 150000, 60000, 'clear'],
-    ['8 inv', '2026-12-24T16:06', 200000, 60000, 'clear'],
-    ['7 inv', '2026-12-24T16:05', 5000, 2000, 'clear'],
-    ['6 inv', '2026-12-24T16:05', 20000, 5000, 'clear'],
-    ['5 inv', '2026-12-24T16:04', 10000, 2000, 'clear'],
-    ['4 inv', '2026-12-24T16:04', 8300, 6700, 'clear'],
-    ['3 inv', '2026-12-24T16:04', 15000, 5000, 'clear'],
-    ['3 inv', '2026-12-24T16:04', 7000, 2500, 'clear'],
-    ['2 inv', '2026-12-24T15:57', 6000, 4000, 'clear'],
-    ['1 my total 19000', '2026-12-24T15:57', 19000, 19000, 'clear'],
-  ];
+  const SEED = [];
 
   // Starting expenses: [name, date (Karachi), amount]
-  const EXP_SEED = [
-    ['Ami cash aik ghr pr', '2026-12-27', 6000],
-    ['Ami aik cash', '2026-12-27', 4000],
-    ['Ice cream', '2026-12-27', 2000],
-    ['Azizabad rent', '2026-12-26', 1500],
-    ['Azizabad rent Khana wagara sab', '2026-12-25', 4500],
-  ];
+  const EXP_SEED = [];
 
   const $ = s => document.querySelector(s);
   const root = document.documentElement;
