@@ -37,7 +37,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .btn.danger{color:var(--danger)}
 .btn.ghost{background:none}
 .row-btns{display:flex;gap:6px;flex-wrap:wrap}
-.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
 .switch .btn{padding:11px 8px;font-size:14px}
 .switch button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .filter{display:flex;gap:6px;flex-wrap:wrap}
@@ -86,13 +86,14 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
   <section class="stats" aria-label="Summary">
     <div class="stat"><div class="k">Investment amount</div><div class="v" id="sInvest">-</div></div>
     <div class="stat"><div class="k">Udhaar receiving</div><div class="v" id="sReceiving">-</div></div>
+    <div class="stat"><div class="k">Yaseen chachu ko profit</div><div class="v" id="sYaseen">-</div></div>
     <div class="stat"><div class="k">Total received</div><div class="v" id="sReceived">-</div></div>
     <div class="stat"><div class="k">Remaining receiving payment</div><div class="v" id="sRemaining">-</div></div>
     <div class="stat count"><div class="k">Number of investments</div><div class="v" id="sCount">-</div></div>
     <div class="stat"><div class="k">Total used (expenses)</div><div class="v" id="sUsed">-</div></div>
     <div class="stat count"><div class="k">Clear / Pending</div><div class="v" id="sStatus">-</div></div>
     <div class="stat"><div class="k">Total Profit</div><div class="v" id="sProfit">-</div></div>
-    <div class="stat wide hl"><div class="k">Profit left after expenses and investments and udhaar receiving</div><div class="v" id="sLeft">-</div></div>
+    <div class="stat wide hl"><div class="k">Profit left after expenses and investments and udhaar receiving and yaseen chachu</div><div class="v" id="sLeft">-</div></div>
   </section>
 
   <section class="card no-print">
@@ -100,6 +101,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <button type="button" class="btn" data-mode="investment" aria-pressed="true">Add investment</button>
       <button type="button" class="btn" data-mode="expense" aria-pressed="false">Add expense</button>
       <button type="button" class="btn" data-mode="receiving" aria-pressed="false">Add udhaar receiving</button>
+      <button type="button" class="btn" data-mode="yaseen" aria-pressed="false">Add Yaseen chachu</button>
     </div>
     <form id="form" class="form" autocomplete="off">
       <label>Name<input id="name" placeholder="Project or item"></label>
@@ -131,6 +133,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       <button type="button" class="btn sm" data-f="trash" aria-pressed="false">Trash (<span id="cTrash">0</span>)</button>
       <button type="button" class="btn sm" data-f="expenses" aria-pressed="false">Expenses (<span id="cExp">0</span>)</button>
       <button type="button" class="btn sm" data-f="receiving" aria-pressed="false">Udhaar receiving (<span id="cRec">0</span>)</button>
+      <button type="button" class="btn sm" data-f="yaseen" aria-pressed="false">Yaseen chachu (<span id="cYas">0</span>)</button>
       <button type="button" class="btn sm" id="copyBtn">Copy totals</button>
       <button type="button" class="btn sm" id="pdfBtn">Download PDF</button>
     </div>
@@ -182,6 +185,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     const pend = inv.filter(i => i.status === 'pending');
     const recPend = rec.filter(i => i.status !== 'clear');
     const recClear = rec.filter(i => i.status === 'clear');
+    const yas = live.filter(i => i.kind === 'yaseen');
 
     const invest = sum(inv, 'amount');
     const profit = sum(inv, 'profit');
@@ -193,7 +197,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       received: sum(clear, 'amount') + sum(clear, 'profit'),
       remaining,
       receiving: sum(recPend, 'amount'),
-      left: profit - used - pendAmt - sum(recPend, 'amount'),
+      yaseen: sum(yas, 'amount'),
+      left: profit - used - pendAmt - sum(recPend, 'amount') - sum(yas, 'amount'),
       total: invest + profit,
       count: inv.length,
       clear: clear.length,
@@ -213,10 +218,12 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     $('#sStatus').textContent = `${t.clear} / ${t.pending}`;
     $('#sUsed').textContent = fmt(t.used);
     $('#sReceiving').textContent = fmt(t.receiving);
+    $('#sYaseen').textContent = fmt(t.yaseen);
     $('#sLeft').textContent = fmt(t.left);
     $('#cTrash').textContent = t.trash;
     $('#cExp').textContent = t.expenses;
     $('#cRec').textContent = items.filter(i => !i.trashed && i.kind === 'receiving').length;
+    $('#cYas').textContent = items.filter(i => !i.trashed && i.kind === 'yaseen').length;
   }
 
   function visible() {
@@ -228,18 +235,19 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       case 'pending':  list = nonExp.filter(i => i.status !== 'clear'); break;
       case 'expenses': list = live.filter(i => i.kind === 'expense'); break;
       case 'receiving': list = live.filter(i => i.kind === 'receiving'); break;
+      case 'yaseen': list = live.filter(i => i.kind === 'yaseen'); break;
       case 'trash':    list = items.filter(i => i.trashed); break;
       default:         list = nonExp;
     }
     return list.sort((a, b) => b.created - a.created);
   }
 
-  const KIND_LABEL = { investment: 'Investment', receiving: 'Udhaar receiving', expense: 'Expense' };
+  const KIND_LABEL = { investment: 'Investment', receiving: 'Udhaar receiving', expense: 'Expense', yaseen: 'Yaseen chachu' };
 
   function card(it) {
-    const isExp = it.kind === 'expense';
+    const isExp = it.kind === 'expense' || it.kind === 'yaseen';
     const pill = it.trashed ? '<span class="pill">Trash</span>'
-      : isExp ? '<span class="pill expense">Expense</span>'
+      : isExp ? '<span class="pill expense">' + KIND_LABEL[it.kind] + '</span>'
       : `<span class="pill ${it.status === 'clear' ? 'clear' : 'pending'}">${it.status === 'clear' ? 'Clear' : 'Pending'}</span>`;
 
     const grid = it.kind !== 'investment'
@@ -290,9 +298,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     const inv = m === 'investment';
     $('#profitWrap').hidden = !inv;
     $('#profit').disabled = !inv;
-    $('#statusWrap').hidden = m === 'expense';
-    $('#status').disabled = m === 'expense';
-    $('#name').placeholder = m === 'expense' ? 'What was the expense for?'
+    $('#statusWrap').hidden = m === 'expense' || m === 'yaseen';
+    $('#status').disabled = m === 'expense' || m === 'yaseen';
+    $('#name').placeholder = m === 'yaseen' ? 'Kis cheez ka profit?' : m === 'expense' ? 'What was the expense for?'
       : m === 'receiving' ? 'Who will pay you?' : 'Project or item';
   }
 
@@ -300,7 +308,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     editId = null;
     $('#form').reset();
     $('#when').value = toLocalInput(Date.now());
-    $('#submitBtn').textContent = mode === 'investment' ? 'Add investment' : mode === 'expense' ? 'Add expense' : 'Add udhaar receiving';
+    $('#submitBtn').textContent = mode === 'investment' ? 'Add investment' : mode === 'expense' ? 'Add expense' : mode === 'yaseen' ? 'Add Yaseen chachu' : 'Add udhaar receiving';
     $('#cancelBtn').hidden = true;
   }
 
@@ -328,12 +336,12 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
     const amount = parseFloat($('#amount').value);
     if (!(amount >= 0)) return;
     const inv = mode === 'investment';
-    const defaults = { investment: 'Investment', expense: 'Expense', receiving: 'Receiving' };
+    const defaults = { investment: 'Investment', expense: 'Expense', receiving: 'Receiving', yaseen: 'Yaseen chachu' };
     const data = {
       name: $('#name').value.trim() || defaults[mode],
       amount,
       profit: inv ? Math.max(0, parseFloat($('#profit').value) || 0) : 0,
-      status: mode === 'expense' ? null : $('#status').value
+      status: mode === 'expense' || mode === 'yaseen' ? null : $('#status').value
     };
     const whenVal = $('#when').value;
     const created = whenVal ? new Date(whenVal).getTime() : Date.now();
@@ -382,7 +390,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
       `Clear / Pending: ${t.clear} / ${t.pending}`,
       `Total used (expenses): ${fmt(t.used)}`,
       `Udhaar receiving: ${fmt(t.receiving)}`,
-      `Profit left after expenses and investments and udhaar receiving: ${fmt(t.left)}`,
+      `Profit left after expenses and investments and udhaar receiving and yaseen chachu: ${fmt(t.left)}`,
     ].join('\n');
     const btn = $('#copyBtn');
     try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copied!'; }
